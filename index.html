@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open Channel</title>
+<meta name="description" content="Games by Josh Litwin.">
+<meta name="theme-color" content="#1f1009">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Open Channel">
+<meta property="og:title" content="Open Channel">
+<meta property="og:description" content="Games by Josh Litwin.">
+<meta property="og:url" content="https://openchannel.studio/">
+<meta property="og:image" content="https://openchannel.studio/temperance-lanes/img/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A pixel-art bowling alley sign at dusk">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://openchannel.studio/">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/jost-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Open Channel: Josh Litwin's games. Plain on the games' dark; one card per game (Temperance Lanes; Kubb at the Cottage added 19 December at Josh's ask, linking its own promo page at kubbgame.ca).
+   Jost self-hosted, unmodified (OFL, licence in fonts/). No cookies; the only outside request is the visit counter at the end of the page. */
+@font-face{font-family:"Jost";font-weight:400;font-display:swap;src:url(fonts/jost-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:500;font-display:swap;src:url(fonts/jost-latin-500-normal.woff2) format("woff2")}
+:root{--void:#1f1009;--ink:#1d100a;--d1:#2a160e;--d2:#3a2016;--chalk:#f3e2b8;--dim:#c9a878;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--void);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--void);color:var(--chalk);font:400 17px/1.5 "Jost",system-ui,sans-serif;font-synthesis:none;overflow-x:hidden}
+.wrap{max-width:880px;margin:0 auto;padding:max(48px,calc(env(safe-area-inset-top) + 32px)) 16px max(48px,calc(env(safe-area-inset-bottom) + 32px))}
+h1{margin:0;font:500 30px/1.1 "Jost",system-ui,sans-serif;letter-spacing:.01em}
+.by{margin:10px 0 0;color:var(--dim)}
+.games{margin:56px 0 0;padding:0;list-style:none;display:grid;gap:40px}
+.game a{display:block;max-width:400px;color:inherit;text-decoration:none}
+.game img{display:block;width:100%;height:210px;object-fit:cover;image-rendering:pixelated;image-rendering:crisp-edges;background:var(--ink);box-shadow:0 0 0 2px var(--d2)}
+.game h2{margin:16px 0 0;font:500 20px/1.2 "Jost",system-ui,sans-serif}
+.game p{margin:4px 0 0;color:var(--dim)}
+.game a:hover h2,.game a:focus-visible h2{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--dim)}
+.game a:focus-visible{outline:2px solid var(--chalk);outline-offset:6px}
+@media (min-width:720px){.wrap{padding-top:96px}h1{font-size:36px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Open Channel</h1>
+  <p class="by">Games by Josh Litwin.</p>
+  <ul class="games" aria-label="Games">
+    <li class="game"><a href="temperance-lanes/">
+      <img src="temperance-lanes/img/share.png" width="400" height="210" alt="">
+      <h2>Temperance Lanes</h2>
+      <p>A bowling roguelike.</p>
+    </a></li>
+    <li class="game"><a href="https://kubbgame.ca/promo/">
+      <img src="img/kubb-card.jpg" width="400" height="210" alt="">
+      <h2>Kubb at the Cottage</h2>
+      <p>A lawn game with powers.</p>
+    </a></li>
+  </ul>
+</div>
+<!-- visits, counted by GoatCounter: no cookies, no names (Josh, 21 December) -->
+<script data-goatcounter="https://openchannel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

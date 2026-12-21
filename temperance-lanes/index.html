@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<script>
+// The notes form. Empty: the Send notes link in the footer stays hidden. Set it to the form's address to show the link.
+const FEEDBACK_URL="";
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Temperance Lanes</title>
+<meta name="description" content="A bowling roguelike.">
+<meta name="theme-color" content="#1f1009">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Open Channel">
+<meta property="og:title" content="Temperance Lanes">
+<meta property="og:description" content="A bowling roguelike.">
+<meta property="og:url" content="https://openchannel.studio/temperance-lanes/">
+<meta property="og:image" content="https://openchannel.studio/temperance-lanes/img/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A pixel-art bowling alley sign at dusk">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Temperance Lanes">
+<meta name="twitter:description" content="A bowling roguelike.">
+<meta name="twitter:image" content="https://openchannel.studio/temperance-lanes/img/share.png">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="canonical" href="https://openchannel.studio/temperance-lanes/">
+<link rel="preload" href="img/hero/grown.png" as="image">
+<link rel="preload" href="fonts/fugaz-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Temperance Lanes, The Sign After Dark (Josh's picks, 17 December 2026): the game's cover picture (Roadside at dusk, made with PixelLab; the neon title
+   drawn by the cover's own glyph code) as a framed banner, the dateline and the pitch, Play; then how it plays in three pictures from the game, the credit.
+   18 December (Josh: "I wasn't clear that this was a marketing page and that I should scroll"): the full-screen cover is the game's own front page now
+   (bowl-rogue/play/); this page opens as a website about the game: the studio's bar, a compact hero, the first loop already showing below it.
+   Fonts self-hosted, unmodified Fontsource files (OFL, licences in fonts/). No cookies; the only outside request is the visit counter at the end of the page. */
+@font-face{font-family:"Fugaz One";font-weight:400;font-display:swap;src:url(fonts/fugaz-one-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:400;font-display:swap;src:url(fonts/jost-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:500;font-display:swap;src:url(fonts/jost-latin-500-normal.woff2) format("woff2")}
+:root{--void:#1f1009;--ink:#1d100a;--d1:#2a160e;--d2:#3a2016;--chalk:#f3e2b8;--dim:#c9a878;--red:#d83a2a;--px:2px;
+  --display:"Fugaz One","Jost",sans-serif;--body:"Jost",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--void);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--void);color:var(--chalk);font:400 17px/1.5 var(--body);font-synthesis:none;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.px{image-rendering:pixelated;image-rendering:crisp-edges}
+
+/* ---- the studio's bar ---- */
+.bar{display:flex;align-items:center;min-height:calc(44px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 16px 0;background:var(--ink);border-bottom:var(--px) solid var(--d1)}
+.studio{font:500 15px/1 var(--body);letter-spacing:.02em;color:var(--chalk);text-decoration:none;padding:12px 0}
+.studio:hover,.studio:focus-visible{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--dim)}
+
+/* ---- the hero (Josh, 18 December: "one image and tagline at the top"; round 4 picks): a picture from the game, two takes crossfading (the grown rack at the
+   red line, a rack of special pins), the neon name, "Bowling, past 300.", the dateline and the pitch, Play ---- */
+.hero{padding:16px 16px 0;text-align:center}
+.pic{display:flex;justify-content:center}
+.shot{position:relative;line-height:0;background:var(--ink);box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--d2)}
+.shot canvas{display:block}
+.shot canvas+canvas{position:absolute;left:0;top:0;opacity:0;transition:opacity 1.6s ease}
+.shot.b canvas+canvas{opacity:1}
+.tag{font:500 21px/1.2 var(--body);letter-spacing:.01em;color:var(--chalk);margin-bottom:12px!important}
+.line{margin:18px 0 0}
+.line p{margin:0}
+.date{font:400 13px/1 var(--body);letter-spacing:.06em;color:var(--dim)}
+.pitch{margin-top:10px!important;font:500 16px/1 var(--body);letter-spacing:.03em;color:var(--chalk)}
+.act{display:block}
+#name{display:block;margin:14px auto 0}
+.go{display:flex;justify-content:center;margin:20px 0 0}
+.play{display:inline-block;padding:calc(var(--px)*5) calc(var(--px)*14);text-align:center;text-decoration:none;
+  font:400 18px/1 var(--display);letter-spacing:.04em;white-space:nowrap;color:#fff8e8;background:var(--red);border:var(--px) solid var(--ink);
+  box-shadow:inset 0 var(--px) 0 #ff6a4a,inset 0 calc(var(--px)*-2) 0 #8a2418,0 var(--px) 0 var(--ink),0 0 0 var(--px) #2a160e}
+.play:hover,.play:focus-visible{background:#e84a32}
+.play:focus-visible{outline:var(--px) solid #ffd866;outline-offset:var(--px)}
+.play:active{transform:translateY(var(--px));box-shadow:inset 0 calc(var(--px)*-1) 0 #8a2418,0 0 0 var(--px) #2a160e}
+.desk{display:none}
+
+/* ---- below: three moments from a run ---- */
+main{padding:32px 16px 0}
+.moments{display:grid;justify-content:center;gap:64px;margin:0;padding:0;list-style:none}
+.moment{margin:0;display:grid;justify-items:center;gap:16px}
+.frame{display:block;width:288px;height:360px;background:var(--ink);border:var(--px) solid var(--ink);box-shadow:0 0 0 var(--px) var(--d2),0 calc(var(--px)*2) 0 calc(var(--px)*1) #000}
+.frame video,.frame img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;image-rendering:crisp-edges}
+.moment figcaption{max-width:288px;text-align:center;font:500 18px/1.4 var(--body);color:var(--chalk)}
+/* ---- how a run works: the run strip (Josh's pick, round 3, 18 December). One six-alley House run as the game drew it (seed 7): each alley's backdrop
+   (PixelLab, the level's first game) at 2x, its two games' targets in the game's pips, its champions' crest (PixelLab, 34 px at 2x) in the boss circle.
+   The targets grow row by row; each row lights and its targets count up as it comes on screen (never under reduced motion, never without JavaScript). ---- */
+.run{margin:72px auto 0;display:grid;justify-items:center;gap:22px}
+.alleys{display:grid;gap:14px;width:100%;max-width:360px;margin:0;padding:0;list-style:none}
+.al{position:relative;height:80px}
+.al .scene{position:absolute;inset:0;overflow:hidden;display:flex;justify-content:center;background:var(--ink);box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--d2)}
+.al .scene img{flex:none;display:block;width:360px;height:80px;transition:filter .7s ease-out}
+.al .nm{position:absolute;left:8px;top:8px;padding:3px 8px 4px;background:rgba(29,16,10,.9);font:500 15px/1 var(--body);letter-spacing:.02em;color:var(--chalk);white-space:nowrap}
+.al .tg{position:absolute;right:92px;bottom:8px;display:flex;gap:4px}
+.al .tg b,.al .champ b{display:block;min-width:calc(var(--w,3)*1ch + 14px);padding:3px 6px 4px;text-align:center;font:500 var(--fs,15px)/1 var(--body);font-variant-numeric:tabular-nums;
+  color:var(--tc,var(--dim));background:rgba(29,16,10,.9);border:2px solid var(--dim);border-radius:3px;transition:opacity .5s}
+.al .champ{position:absolute;right:6px;top:2px;width:76px;height:76px}
+.al .champ i{display:grid;place-items:center;width:76px;height:76px;border:2px solid var(--red);border-radius:50%;background:var(--ink);overflow:hidden;box-shadow:0 0 0 2px var(--ink)}
+.al .champ img{display:block;width:68px;height:68px}
+.al .champ b{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);color:#fff8e8;background:var(--red);border-color:var(--ink)}
+.al:nth-child(1){--fs:14px}.al:nth-child(2){--fs:15px}.al:nth-child(3){--fs:16px;--tc:#dcbe8e}
+.al:nth-child(4){--fs:17px;--tc:#e8cf9f}.al:nth-child(5){--fs:18px;--tc:var(--chalk)}.al:nth-child(6){--fs:20px;--tc:#fff2d0}
+.al.dark .scene img{filter:brightness(.3) saturate(.6)}
+.al.dark b{opacity:.25}
+.run figcaption{max-width:328px;text-align:center;font:500 18px/1.4 var(--body);color:var(--chalk)}
+/* the trailer (Josh, 18 December: "Short is good!", then on this page): 30 s, 9:16, a poster and controls, never autoplaying */
+.trailer{margin:72px auto 0;display:grid;justify-items:center;gap:14px}
+.trailer video{display:block;width:min(360px,calc(100vw - 48px));height:auto;aspect-ratio:9/16;background:var(--ink);box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--d2)}
+.trailer figcaption{font:400 14px/1 var(--body);letter-spacing:.04em;color:var(--dim)}
+.again{display:flex;justify-content:center;margin:72px 0 0}
+footer{margin:88px auto 0;padding:24px 16px max(32px,calc(env(safe-area-inset-bottom) + 20px));max-width:960px;border-top:var(--px) solid var(--d1);
+  display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:center;align-items:baseline;text-align:center}
+footer p{margin:0;font:400 15px/1.5 var(--body);color:var(--dim)}
+footer p span{display:inline-block}
+footer nav{display:flex;gap:24px}
+footer nav a{font:500 15px/1 var(--body);color:var(--chalk);text-decoration:none;padding:10px 0;border-bottom:1px solid #6a4a2a}
+footer nav a:hover,footer nav a:focus-visible{border-bottom-color:var(--chalk)}
+footer nav a[hidden]{display:none}
+footer nav .hub{font-weight:400;color:var(--dim);border-bottom-color:transparent}
+
+/* ---- desktop: the lit picture framed beside the name, Play and a QR; the loops start below the fold line ---- */
+@media (min-width:1040px) and (min-height:640px){
+  .bar{padding-left:32px;padding-right:32px}
+  .hero{display:flex;align-items:center;justify-content:center;gap:104px;padding:48px 16px 0}
+  .pic{flex:none}
+  .tag{font-size:30px;margin-bottom:18px!important}
+  .act{display:flex;flex-direction:column;align-items:center;flex:none;width:520px}
+  #name{margin:0 0 0 -12px}
+  .line{margin:22px 0 0}
+  .date{font-size:15px}
+  .pitch{margin-top:14px!important;font-size:22px;letter-spacing:.02em}
+  .go{margin:44px 0 0}
+  .play{font-size:22px}
+  .desk{display:flex;align-items:center;gap:20px;margin:52px 0 0}
+  .qr{width:123px;height:123px;flex:none;display:block;box-shadow:0 0 0 var(--px) var(--ink),0 0 0 calc(var(--px)*2) var(--d2)}
+  .desk p{margin:0;white-space:nowrap;font:500 14px/1.45 var(--body);color:var(--dim);text-align:left}
+  main{padding-top:64px}
+  .moments{grid-template-columns:repeat(3,288px);gap:56px}
+  .run{margin-top:96px;gap:30px}
+  /* the same strip at 3x, one alley under another as on a phone */
+  .alleys{gap:22px;max-width:540px}
+  .al{height:120px}
+  .al .scene{box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--d2)}
+  .al .scene img{width:540px;height:120px}
+  .al .nm{left:12px;top:12px;padding:4px 10px 6px;font-size:20px}
+  .al .tg{right:136px;bottom:12px;gap:6px}
+  .al .tg b,.al .champ b{min-width:calc(var(--w,3)*1ch + 20px);padding:4px 8px 6px;font-size:calc(var(--fs,15px)*1.35);border-width:3px}
+  .al .champ{right:9px;top:3px;width:114px;height:114px}
+  .al .champ i{width:114px;height:114px;border-width:3px;box-shadow:0 0 0 3px var(--ink)}
+  .al .champ img{width:102px;height:102px}
+  .al .champ b{bottom:-16px}
+  .run figcaption{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){.play:active{transform:none}}
+</style>
+</head>
+<body>
+<header class="bar"><a class="studio" href="../">Open Channel</a></header>
+<div class="hero">
+  <div class="pic" id="pic" role="img" aria-label="The lane from the bowler's end: pins marked 32 and 16 a row from the red line, then a rack of special pins"></div>
+  <div class="act">
+    <canvas id="name" class="px" aria-hidden="true"></canvas>
+    <h1 class="sr">Temperance Lanes</h1>
+    <div class="line" id="line"><p class="tag">Bowling, past 300.</p><p class="date">Yonge &amp; Temperance, Toronto · c. 1909</p><p class="pitch">A bowling roguelike.</p></div>
+    <div class="go"><a class="play" href="https://joshlitwin.github.io/bowl-rogue/play/">Play</a></div>
+    <div class="desk">
+      <svg class="qr" viewBox="0 0 41 41" width="123" height="123" role="img" aria-label="QR code for https://joshlitwin.github.io/bowl-rogue/play/" shape-rendering="crispEdges"><rect width="41" height="41" fill="#f3e2b8"/><path fill="#1d100a" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM25 4h1v1h-1zM27 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM18 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM25 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM26 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM23 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM24 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM4 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM36 12h1v1h-1zM4 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM29 13h1v1h-1zM33 13h1v1h-1zM34 13h1v1h-1zM35 13h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM27 14h1v1h-1zM29 14h1v1h-1zM33 14h1v1h-1zM4 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM17 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM29 15h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM23 16h1v1h-1zM26 16h1v1h-1zM27 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM32 16h1v1h-1zM33 16h1v1h-1zM5 17h1v1h-1zM6 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM31 17h1v1h-1zM33 17h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM19 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM35 18h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM32 19h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM7 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM16 20h1v1h-1zM21 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM28 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM33 20h1v1h-1zM35 20h1v1h-1zM4 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM33 21h1v1h-1zM34 21h1v1h-1zM35 21h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM33 22h1v1h-1zM35 22h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM35 23h1v1h-1zM36 23h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM13 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM28 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM36 24h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM9 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM23 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM31 25h1v1h-1zM34 25h1v1h-1zM35 25h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM27 26h1v1h-1zM30 26h1v1h-1zM33 26h1v1h-1zM34 26h1v1h-1zM35 26h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM35 27h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM12 29h1v1h-1zM16 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM22 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM33 30h1v1h-1zM35 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM23 31h1v1h-1zM24 31h1v1h-1zM26 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM35 31h1v1h-1zM36 31h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM33 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM13 33h1v1h-1zM14 33h1v1h-1zM16 33h1v1h-1zM18 33h1v1h-1zM22 33h1v1h-1zM23 33h1v1h-1zM24 33h1v1h-1zM25 33h1v1h-1zM27 33h1v1h-1zM30 33h1v1h-1zM31 33h1v1h-1zM32 33h1v1h-1zM33 33h1v1h-1zM35 33h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM15 34h1v1h-1zM18 34h1v1h-1zM19 34h1v1h-1zM24 34h1v1h-1zM25 34h1v1h-1zM26 34h1v1h-1zM28 34h1v1h-1zM30 34h1v1h-1zM31 34h1v1h-1zM32 34h1v1h-1zM34 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h1v1h-1zM14 35h1v1h-1zM16 35h1v1h-1zM18 35h1v1h-1zM19 35h1v1h-1zM20 35h1v1h-1zM21 35h1v1h-1zM25 35h1v1h-1zM27 35h1v1h-1zM28 35h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM13 36h1v1h-1zM15 36h1v1h-1zM16 36h1v1h-1zM17 36h1v1h-1zM18 36h1v1h-1zM21 36h1v1h-1zM22 36h1v1h-1zM23 36h1v1h-1zM24 36h1v1h-1zM25 36h1v1h-1zM26 36h1v1h-1zM27 36h1v1h-1zM28 36h1v1h-1zM29 36h1v1h-1zM30 36h1v1h-1zM36 36h1v1h-1z"/></svg>
+      <p>joshlitwin.github.io<wbr>/bowl-rogue<wbr>/play</p>
+    </div>
+  </div>
+</div>
+
+<main>
+  <ul class="moments" aria-label="How it plays">
+    <li><figure class="moment">
+      <span class="frame"><video class="loop" muted loop playsinline controls preload="none" width="288" height="360" poster="loops/advance-poster.webp">
+        <source src="loops/advance-6x.mp4" type="video/mp4" media="(min-resolution: 2.5dppx)">
+        <source src="loops/advance.mp4" type="video/mp4"></video></span>
+      <figcaption>Pins left standing advance and double in value.</figcaption>
+    </figure></li>
+    <li><figure class="moment">
+      <span class="frame"><video class="loop" muted loop playsinline controls preload="none" width="288" height="360" poster="loops/redline-poster.webp">
+        <source src="loops/redline-6x.mp4" type="video/mp4" media="(min-resolution: 2.5dppx)">
+        <source src="loops/redline.mp4" type="video/mp4"></video></span>
+      <figcaption>A pin that crosses the red line takes its value off your score.</figcaption>
+    </figure></li>
+    <li><figure class="moment">
+      <span class="frame"><img class="px" src="img/shop-4x.webp" srcset="img/shop-2x.webp 1x, img/shop-4x.webp 2x, img/shop-6x.webp 3x" width="288" height="360" loading="lazy" alt="The pro shop counter: five special pins on stands with their prices"></span>
+      <figcaption>Between games, buy special pins and place them on your rack.</figcaption>
+    </figure></li>
+  </ul>
+
+  <figure class="run">
+    <ol class="alleys" role="img" aria-label="A six-alley run. At each alley, two games, then the alley's champions. Riverdale Lanes: 60, 75, then the Crabs at 90. Beacon Lanes: 100, 125, the Rams at 165. Junction Lanes: 190, 240, the Locusts at 315. Liberty Lanes: 340, 425, the Polar Bears at 480. Allan Gardens Lanes: 560, 645, the Raccoons at 730. Bluffs Lanes: 760, 875, the Vultures at 990.">
+      <li class="al"><span class="scene"><img class="px" src="img/run/riverdale-lanes.png" width="360" height="80" alt="" loading="lazy"></span><span class="nm">Riverdale Lanes</span>
+        <span class="tg" style="--w:2"><b>60</b><b>75</b></span><span class="champ" style="--w:2"><i><img class="px" src="img/run/crest-side.png" width="68" height="68" alt="" loading="lazy"></i><b>90</b></span></li>
+      <li class="al"><span class="scene"><img class="px" src="img/run/beacon-lanes.png" width="360" height="80" alt="" loading="lazy"></span><span class="nm">Beacon Lanes</span>
+        <span class="tg"><b>100</b><b>125</b></span><span class="champ"><i><img class="px" src="img/run/crest-sweep.png" width="68" height="68" alt="" loading="lazy"></i><b>165</b></span></li>
+      <li class="al"><span class="scene"><img class="px" src="img/run/junction-lanes.png" width="360" height="80" alt="" loading="lazy"></span><span class="nm">Junction Lanes</span>
+        <span class="tg"><b>190</b><b>240</b></span><span class="champ"><i><img class="px" src="img/run/crest-bare.png" width="68" height="68" alt="" loading="lazy"></i><b>315</b></span></li>
+      <li class="al"><span class="scene"><img class="px" src="img/run/liberty-lanes.png" width="360" height="80" alt="" loading="lazy"></span><span class="nm">Liberty Lanes</span>
+        <span class="tg"><b>340</b><b>425</b></span><span class="champ"><i><img class="px" src="img/run/crest-cold.png" width="68" height="68" alt="" loading="lazy"></i><b>480</b></span></li>
+      <li class="al"><span class="scene"><img class="px" src="img/run/allan-gardens-lanes.png" width="360" height="80" alt="" loading="lazy"></span><span class="nm">Allan Gardens Lanes</span>
+        <span class="tg"><b>560</b><b>645</b></span><span class="champ"><i><img class="px" src="img/run/crest-pick.png" width="68" height="68" alt="" loading="lazy"></i><b>730</b></span></li>
+      <li class="al"><span class="scene"><img class="px" src="img/run/bluffs-lanes.png" width="360" height="80" alt="" loading="lazy"></span><span class="nm">Bluffs Lanes</span>
+        <span class="tg"><b>760</b><b>875</b></span><span class="champ"><i><img class="px" src="img/run/crest-fine.png" width="68" height="68" alt="" loading="lazy"></i><b>990</b></span></li>
+    </ol>
+    <figcaption>Two games, then the alley’s champions. Lose any game and the run is over.</figcaption>
+  </figure>
+
+  <figure class="trailer">
+    <video controls playsinline preload="none" width="540" height="960" poster="trailer/trailer-30s-poster.jpg" aria-label="Temperance Lanes trailer, 30 seconds"><source src="trailer/trailer-30s.mp4" type="video/mp4"></video>
+    <figcaption>Trailer · 30 s</figcaption>
+  </figure>
+
+  <div class="again"><a class="play" href="https://joshlitwin.github.io/bowl-rogue/play/">Play</a></div>
+</main>
+
+<footer>
+  <p><span>Designed by Josh Litwin.</span> <span>Built with Claude.</span> <span>Art made with PixelLab.</span></p>
+  <nav aria-label="More"><a href="presskit/">Press kit</a><a id="notes" href="#" hidden>Send notes</a><a class="hub" href="../">Open Channel</a></nav>
+</footer>
+
+<script>
+/* ---------- the sign: the cover's picture with the cover's neon title over it ----------
+   glyphs(), line() and neonWord() are copied from the root index.html (the cover) unchanged: each letter is a tube's centre line,
+   a core pixel line with a tube around it. Drawn into a small buffer and scaled by a whole number, nearest-neighbour. */
+function line(set,x0,y0,x1,y1){const dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1;let e=dx+dy;
+  for(;;){set.add(x0+','+y0);if(x0===x1&&y0===y1)break;const e2=2*e;if(e2>=dy){e+=dy;x0+=sx;}if(e2<=dx){e+=dx;y0+=sy;}}}
+function glyphs(big){
+  const X=big?10:8,w=big?8:7,s=big?5:4,C=big?16:13,D=4,tw=big?13:11,r=w-1;
+  const bowl=[[r,-X+2],[r-2,-X],[2,-X],[0,-X+2],[0,-2],[2,0],[r-2,0],[r,-2]];
+  return{
+    T:{w:tw,adv:(tw>>1)+4,s:[[[0,-C+1],[1,-C],[tw-2,-C],[tw-1,-C+1]],[[tw>>1,-C],[tw>>1,0]]]},
+    e:{w,s:[[[0,-(X>>1)],[r,-(X>>1)],[r,-X+2],[r-2,-X],[2,-X],[0,-X+2],[0,-2],[2,0],[r-1,0],[r,-1]]]},
+    m:{w:2*s+1,s:[[[0,0],[0,-X]],[[0,-X+2],[2,-X],[s-1,-X],[s,-X+1],[s,0]],[[s,-X+2],[s+2,-X],[2*s-1,-X],[2*s,-X+1],[2*s,0]]]},
+    p:{w,s:[[[0,D],[0,-X]],[[0,-X+2],[2,-X],[r-2,-X],[r,-X+2],[r,-2],[r-2,0],[2,0],[0,-2]]]},
+    r:{w:w-1,s:[[[0,0],[0,-X]],[[0,-X+3],[3,-X],[r-2,-X],[r-1,-X+1]]]},
+    a:{w,s:[[[r,-X],[r,0]],bowl.slice(0,8).concat([[r,-X+2]]).slice(0)]},
+    n:{w,s:[[[0,0],[0,-X]],[[0,-X+2],[2,-X],[r-2,-X],[r,-X+2],[r,0]]]},
+    c:{w,s:[bowl.slice(0,8)]},
+    L:{w:6,s:[[[0,-8],[0,0],[5,0]]]},
+    A:{w:6,s:[[[0,0],[0,-5],[2,-8],[3,-8],[5,-5],[5,0]],[[0,-4],[5,-4]]]},
+    N:{w:6,s:[[[0,0],[0,-8],[5,0],[5,-8]]]},
+    E:{w:6,s:[[[5,-8],[0,-8],[0,0],[5,0]],[[0,-4],[4,-4]]]},
+    S:{w:6,s:[[[5,-7],[4,-8],[1,-8],[0,-7],[0,-5],[1,-4],[4,-4],[5,-3],[5,-1],[4,0],[1,0],[0,-1]]]}
+  };
+}
+function neonWord(str,big,gap){
+  const G=glyphs(big),core=new Set;let x=0;
+  for(const ch of str){const g=G[ch];
+    g.s.forEach(st=>{for(let i=0;i<st.length-1;i++)line(core,x+st[i][0],st[i][1],x+st[i+1][0],st[i+1][1]);});
+    x+=(g.adv||g.w)+gap;}
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;core.forEach(k=>{const[a,b]=k.split(',').map(Number);x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,b);y1=Math.max(y1,b);});
+  const w=x1-x0+3,h=y1-y0+3,m=new Uint8Array(w*h);
+  core.forEach(k=>{const[a,b]=k.split(',').map(Number);m[(b-y0+1)*w+(a-x0+1)]=2;});
+  const at=(x,y)=>x>=0&&y>=0&&x<w&&y<h?m[y*w+x]:0;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(!m[y*w+x]){
+    if(at(x-1,y)===2||at(x+1,y)===2||at(x,y-1)===2||at(x,y+1)===2)m[y*w+x]=1;}
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(!m[y*w+x]){
+    if(at(x-1,y-1)===2||at(x+1,y-1)===2||at(x-1,y+1)===2||at(x+1,y+1)===2)m[y*w+x]=3;}
+  return{w,h,m,kind:(x,y)=>at(x,y),on:(x,y)=>at(x,y)>0};
+}
+
+/* the picture: each is the game's 180x300 lane canvas (labs/grown-pins, lane camera), cropped and scaled by a whole number, nearest-neighbour.
+   KEEP is the band of rows that must show (the rack and the red line); spare height goes up to the back wall and its backdrop. Two takes crossfade
+   every 6 s; under reduced motion the first stays. */
+const PICS=['img/hero/grown.png','img/hero/special.png'].map(u=>{const i=new Image();i.src=u;return i;}),KEEP=[40,140],CX=90;
+const pic=document.getElementById('pic'),hero=document.querySelector('.hero'),still=matchMedia('(prefers-reduced-motion: reduce)');
+const wide=matchMedia('(min-width:1040px) and (min-height:640px)');
+const nameCv=document.getElementById('name'),nctx=nameCv.getContext('2d');
+let frames=null;
+// the neon name on the dark, the LANES tube lit or dark (for the flicker)
+function nameFrame(big,lanesOff){
+  const T=neonWord('Temperance',big,4),Ls=neonWord('LANES',false,6),W=T.w+16,H=T.h+4+Ls.h+(big?16:12);
+  const k=document.createElement('canvas');k.width=W;k.height=H;const g=k.getContext('2d');
+  const put=(x,y,c)=>{g.fillStyle=c;g.fillRect(x,y,1,1);};
+  const glowWord=(m,ox,oy,col,ramp,glow)=>{if(glow)for(let y=-4;y<m.h+4;y++)for(let x=-4;x<m.w+4;x++){let n=0;for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++)if(m.kind(x+dx,y+dy)===2)n++;
+      if(n&&!m.kind(x,y)){g.fillStyle=col.replace('A',Math.min(.55,n*.045).toFixed(3));g.fillRect(ox+x,oy+y,1,1);}}
+    for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++){const kk=m.kind(x,y);if(kk)put(ox+x,oy+y,ramp[kk===2?0:kk===1?1:2]);}};
+  const tx=8,top=big?6:5,ly=top+T.h+4,lx=Math.round((W-Ls.w)/2);
+  glowWord(T,tx,top,'rgba(255,110,40,A)',['#fff2d8','#ff9a48','#c8501e'],true);
+  if(lanesOff)glowWord(Ls,lx,ly,'',['#6a4a2a','#5a3a1e','#3a2412'],false);else glowWord(Ls,lx,ly,'rgba(255,200,64,A)',['#fff2a8','#ffc840','#a86a10'],true);
+  for(const sd of [-1,1])for(let i=4;i<20;i++)put(sd<0?lx-i:lx+Ls.w-1+i,ly+(Ls.h>>1),lanesOff?'#5a3a1e':(i===4||i===19)?'#e8a020':'#ffd866');
+  return{img:g.getImageData(0,0,W,H),W,H};
+}
+function render(){
+  if(PICS.some(i=>!i.complete||!i.naturalWidth))return;
+  const big=wide.matches,ns=big?4:2,a=nameFrame(big,false),b=nameFrame(big,true);
+  nameCv.width=a.W;nameCv.height=a.H;nameCv.style.width=a.W*ns+'px';nameCv.style.height=a.H*ns+'px';
+  frames=[a.img,b.img];nctx.putImageData(frames[0],0,0);
+  const kH=KEEP[1]-KEEP[0];let s,W,H;
+  if(big){s=3;W=180;H=172;}
+  else{
+    pic.innerHTML='';
+    const cs=getComputedStyle(hero),avail=Math.min(hero.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),576);
+    // the picture fills what's left above the fold under Play, measured against the tallest the screen gets (Safari's bars hidden, 100lvh), so the picture
+    // doesn't change size as the bars come and go (Josh, 18 December: "changes size as I scroll ... I like the longer image better")
+    const lv=document.createElement('div');lv.style.cssText='position:absolute;top:0;height:100vh;height:100lvh;width:0;visibility:hidden';document.body.appendChild(lv);
+    const tall=Math.max(innerHeight,lv.offsetHeight);lv.remove();
+    const room=tall-(document.querySelector('.go').getBoundingClientRect().bottom+scrollY)-20-12-8;
+    s=avail>=540?3:2;   // 18 December (Josh: "could be zoomed out - a bit too big and blocky"): x2 on a phone, more of the lane in view
+    W=Math.min(180,Math.floor(avail/s));H=Math.max(kH,Math.min(220,Math.floor(room/s)));
+  }
+  const x0=Math.max(0,Math.min(180-W,Math.round(CX-W/2))),y0=big?0:Math.max(0,KEEP[1]+6-H);
+  const box=document.createElement('div');box.className='shot';
+  PICS.forEach(im=>{const c=document.createElement('canvas');c.className='px';c.width=W;c.height=H;c.style.width=W*s+'px';c.style.height=H*s+'px';
+    const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(im,x0,y0,W,H,0,0,W,H);box.appendChild(c);});
+  pic.innerHTML='';pic.appendChild(box);
+}
+// the crossfade between the two pictures
+setInterval(()=>{const b=pic.querySelector('.shot');if(b&&!still.matches&&!document.hidden)b.classList.toggle('b');},6000);
+// the one motion on the name: now and then the LANES tube stutters, slow and rare, as old neon does. Never under reduced motion.
+function flicker(){
+  if(!frames||still.matches||document.hidden){setTimeout(flicker,4000);return;}
+  const seq=[0,90,60,140,40];let i=0;
+  (function step(){if(i>=seq.length){nctx.putImageData(frames[0],0,0);setTimeout(flicker,8000+Math.random()*9000);return;}
+    nctx.putImageData(frames[(i+1)%2],0,0);setTimeout(step,seq[i++]+40);})();
+}
+let rt,lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth===lastW&&!wide.matches)return;lastW=innerWidth;clearTimeout(rt);rt=setTimeout(render,80);});   // a height-only resize (Safari's bars) keeps the picture as it is
+Promise.all([Promise.all(PICS.map(i=>i.decode().catch(()=>{}))),document.fonts.ready]).then(()=>{render();setTimeout(flicker,6000);});
+
+/* ---------- Send notes: shown only once FEEDBACK_URL (top of the page) is set ---------- */
+if(FEEDBACK_URL){const n=document.getElementById('notes');n.href=FEEDBACK_URL;n.hidden=false;}
+
+/* ---------- the loops: load and play only on screen; with reduced motion they wait for a tap (controls stay) ---------- */
+const loops=[...document.querySelectorAll('video.loop')];
+if(!still.matches){
+  loops.forEach(v=>{v.removeAttribute('controls');v.setAttribute('aria-hidden','true');});
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+      if(e.isIntersecting){if(v.preload==='none'){v.preload='auto';v.load();}v.play().catch(()=>{});}else v.pause();}),{threshold:.35});
+    loops.forEach(v=>io.observe(v));
+  }else loops.forEach(v=>{v.preload='auto';v.autoplay=true;v.play().catch(()=>{});});
+}
+
+/* ---------- the run strip: each alley lights as it comes on screen, in play order, and its targets count up. Still under reduced motion ---------- */
+if(!still.matches&&'IntersectionObserver' in window){
+  const rows=[...document.querySelectorAll('.al')],queue=[];let busy=false;
+  rows.forEach(r=>r.classList.add('dark'));
+  const count=(el,to,ms)=>{const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e);if(k<1)requestAnimationFrame(f);})(t0);};
+  const next=()=>{if(!queue.length){busy=false;return;}busy=true;queue.sort((a,b)=>rows.indexOf(a)-rows.indexOf(b));const r=queue.shift();
+    r.classList.remove('dark');r.querySelectorAll('b').forEach(b=>count(b,+b.dataset.t,750));setTimeout(next,220);};
+  rows.forEach(r=>r.querySelectorAll('b').forEach(b=>{b.dataset.t=b.textContent;}));
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);queue.push(e.target);}});if(!busy)next();},{threshold:.6});
+  rows.forEach(r=>io.observe(r));
+}
+</script>
+<!-- visits, counted by GoatCounter: no cookies, no names (Josh, 21 December) -->
+<script data-goatcounter="https://openchannel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Temperance Lanes press kit</title>
+<meta name="description" content="A bowling roguelike.">
+<meta name="theme-color" content="#1f1009">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Open Channel">
+<meta property="og:title" content="Temperance Lanes press kit">
+<meta property="og:description" content="A bowling roguelike.">
+<meta property="og:url" content="https://openchannel.studio/temperance-lanes/presskit/">
+<meta property="og:image" content="https://openchannel.studio/temperance-lanes/img/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A pixel-art bowling alley sign at dusk">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://openchannel.studio/temperance-lanes/presskit/">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="preload" href="../fonts/jost-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Temperance Lanes press kit: the game page's dark palette and type; only facts from the repo and Josh's decisions (docs/decisions/marketing.md in bowl-rogue).
+   Screenshots are real captures of the friends release (play/ v1) in headless Chrome at 376 x 812, three device pixels to the CSS pixel, so the lane
+   is drawn at six pixels to the game's pixel. Fonts self-hosted, unmodified (OFL, licences in ../fonts/). No cookies, no tracking. */
+@font-face{font-family:"Jost";font-weight:400;font-display:swap;src:url(../fonts/jost-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:500;font-display:swap;src:url(../fonts/jost-latin-500-normal.woff2) format("woff2")}
+:root{--void:#1f1009;--ink:#1d100a;--d1:#2a160e;--d2:#3a2016;--chalk:#f3e2b8;--dim:#c9a878;--body:"Jost",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--void);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--void);color:var(--chalk);font:400 17px/1.5 var(--body);font-synthesis:none;overflow-x:hidden}
+a{color:var(--chalk);text-decoration-color:#6a4a2a;text-underline-offset:3px}
+a:hover,a:focus-visible{text-decoration-color:var(--chalk)}
+.wrap{max-width:1000px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 16px 0}
+header{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+header a{display:block;line-height:0}
+.mark{display:block;width:252px;height:84px;image-rendering:pixelated;image-rendering:crisp-edges}
+h1{margin:0;font:500 15px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+section{margin:56px 0 0}
+h2{margin:0 0 16px;font:500 12px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+p{margin:0 0 10px;max-width:36em}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 20px;margin:0}
+dt{color:var(--dim)}
+dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.todo{color:var(--dim);font-style:normal;border:1px dashed #6a4a2a;padding:0 8px}
+.lines{margin:0;padding:0;list-style:none}
+.lines li{margin:0 0 6px}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;margin:0;padding:0;list-style:none}
+.shots a{display:block;text-decoration:none}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:376/812;background:var(--ink);box-shadow:0 0 0 2px var(--d2)}
+.shots span{display:block;margin-top:8px;font:500 15px/1.3 var(--body)}
+.shots small,.file small{display:block;font:400 13px/1.4 var(--body);color:var(--dim)}
+.art{display:grid;gap:12px;justify-items:start}
+.art img{display:block;box-shadow:0 0 0 2px var(--d2)}
+.art .logo{width:300px;height:132px}
+.art .share{width:100%;max-width:400px;height:210px;object-fit:cover}   /* the picture at 2 CSS px to its pixel; a narrow phone trims its sides */
+.px{image-rendering:pixelated;image-rendering:crisp-edges}
+.file{font:500 16px/1.3 var(--body)}
+footer{margin:80px 0 0;padding:24px 0 max(32px,calc(env(safe-area-inset-bottom) + 20px));border-top:2px solid var(--d1);display:flex;flex-wrap:wrap;gap:12px 28px}
+footer a{font:500 15px/1 var(--body);text-decoration:none;padding:10px 0;border-bottom:1px solid #6a4a2a}
+@media (min-width:720px){
+  .mark{width:378px;height:126px}
+  .art .logo{width:600px;height:264px}
+  .art .share{width:600px;max-width:none;height:315px}
+  .shots{grid-template-columns:repeat(3,188px);gap:28px 24px}
+}
+@media (min-width:1040px){.shots{grid-template-columns:repeat(6,140px);gap:28px 24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a href="../" aria-label="Temperance Lanes"><img class="mark" src="wordmark-1x.png" width="126" height="42" alt="Temperance Lanes"></a>
+  <h1>Press kit</h1>
+</header>
+
+<main>
+<section aria-labelledby="facts">
+  <h2 id="facts">Factsheet</h2>
+  <dl>
+    <dt>Developer</dt><dd>Josh Litwin, Toronto</dd>
+    <dt>Studio</dt><dd><a href="../../">Open Channel</a></dd>
+    <dt>Platform</dt><dd>Phone browser, free</dd>
+    <dt>Release</dt><dd>Friends-and-family release v1, December 2026</dd>
+    <dt>Website</dt><dd><a href="https://openchannel.studio/temperance-lanes/">openchannel.studio/temperance-lanes</a></dd>
+    <dt>Play</dt><dd><a href="https://joshlitwin.github.io/bowl-rogue/play/">joshlitwin.github.io/bowl-rogue/play</a></dd>
+  </dl>
+</section>
+
+<section aria-labelledby="desc">
+  <h2 id="desc">Description</h2>
+  <p>A bowling roguelike.</p>
+  <ul class="lines">
+    <li>Pins left standing advance and double in value.</li>
+    <li>A pin that crosses the red line takes its value off your score.</li>
+    <li>Between games, buy special pins and place them on your rack.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="credits">
+  <h2 id="credits">Credits</h2>
+  <p>Designed by Josh Litwin. Built with Claude. Art made with PixelLab.</p>
+</section>
+
+<section aria-labelledby="shots">
+  <h2 id="shots">Screenshots</h2>
+  <ul class="shots">
+    <li><a href="screenshots/temperance-lanes-1-throw.png" download><img src="screenshots/thumb-1-throw-376.webp" srcset="screenshots/thumb-1-throw-376.webp 376w, screenshots/thumb-1-throw-564.webp 564w" sizes="(min-width:1040px) 140px, (min-width:720px) 188px, 45vw" width="376" height="812" loading="lazy" alt="The ball rolling up the lane toward the pins"><span>The throw</span><small>PNG, 1128 × 2436</small></a></li>
+    <li><a href="screenshots/temperance-lanes-2-board-grows.png" download><img src="screenshots/thumb-2-board-grows-376.webp" srcset="screenshots/thumb-2-board-grows-376.webp 376w, screenshots/thumb-2-board-grows-564.webp 564w" sizes="(min-width:1040px) 140px, (min-width:720px) 188px, 45vw" width="376" height="812" loading="lazy" alt="Pins left standing have advanced down the lane, worth 4 and 8"><span>The board grows</span><small>PNG, 1128 × 2436</small></a></li>
+    <li><a href="screenshots/temperance-lanes-3-red-line.png" download><img src="screenshots/thumb-3-red-line-376.webp" srcset="screenshots/thumb-3-red-line-376.webp 376w, screenshots/thumb-3-red-line-564.webp 564w" sizes="(min-width:1040px) 140px, (min-width:720px) 188px, 45vw" width="376" height="812" loading="lazy" alt="Three pins worth 16 cross the red line and break, minus 16 each"><span>The red line</span><small>PNG, 1128 × 2436</small></a></li>
+    <li><a href="screenshots/temperance-lanes-4-pro-shop.png" download><img src="screenshots/thumb-4-pro-shop-376.webp" srcset="screenshots/thumb-4-pro-shop-376.webp 376w, screenshots/thumb-4-pro-shop-564.webp 564w" sizes="(min-width:1040px) 140px, (min-width:720px) 188px, 45vw" width="376" height="812" loading="lazy" alt="The pro shop: special pins on stands above your rack of ten pins"><span>The pro shop</span><small>PNG, 1128 × 2436</small></a></li>
+    <li><a href="screenshots/temperance-lanes-5-boss-card.png" download><img src="screenshots/thumb-5-boss-card-376.webp" srcset="screenshots/thumb-5-boss-card-376.webp 376w, screenshots/thumb-5-boss-card-564.webp 564w" sizes="(min-width:1040px) 140px, (min-width:720px) 188px, 45vw" width="376" height="812" loading="lazy" alt="A boss card: The Wolves, champions of Harbord Lanes, and their rule"><span>A boss card</span><small>PNG, 1128 × 2436</small></a></li>
+    <li><a href="screenshots/temperance-lanes-6-prize-machine.png" download><img src="screenshots/thumb-6-prize-machine-376.webp" srcset="screenshots/thumb-6-prize-machine-376.webp 376w, screenshots/thumb-6-prize-machine-564.webp 564w" sizes="(min-width:1040px) 140px, (min-width:720px) 188px, 45vw" width="376" height="812" loading="lazy" alt="The prize machine with three pins in its case"><span>The prize machine</span><small>PNG, 1128 × 2436</small></a></li>
+  </ul>
+</section>
+
+<section aria-labelledby="logo">
+  <h2 id="logo">Logo</h2>
+  <div class="art">
+    <img class="px logo" src="logo/temperance-lanes-logo-on-dark.png" width="600" height="264" loading="lazy" alt="The Temperance Lanes neon wordmark on dark">
+    <a class="file" href="logo/temperance-lanes-logo-transparent.png" download>On transparent<small>PNG, 1008 × 336</small></a>
+    <a class="file" href="logo/temperance-lanes-logo-on-dark.png" download>On dark<small>PNG, 1200 × 528</small></a>
+  </div>
+</section>
+
+<section aria-labelledby="share">
+  <h2 id="share">Share image</h2>
+  <div class="art">
+    <img class="px share" src="../img/share.png" width="600" height="315" loading="lazy" alt="A pixel-art bowling alley sign at dusk">
+    <a class="file" href="../img/share.png" download="temperance-lanes-share.png">Share image<small>PNG, 1200 × 630, no text</small></a>
+  </div>
+</section>
+
+<section aria-labelledby="fonts">
+  <h2 id="fonts">Fonts</h2>
+  <ul class="lines">
+    <li>Fugaz One, SIL Open Font License (<a href="../fonts/LICENSE-fugaz-one.txt">licence</a>)</li>
+    <li>Jost, SIL Open Font License (<a href="../fonts/LICENSE-jost.txt">licence</a>)</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <a href="../">Temperance Lanes</a>
+  <a href="../../">Open Channel</a>
+</footer>
+</div>
+<!-- visits, counted by GoatCounter: no cookies, no names (Josh, 21 December) -->
+<script data-goatcounter="https://openchannel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
