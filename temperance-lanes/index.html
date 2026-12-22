@@ -122,7 +122,7 @@ footer nav a[hidden]{display:none}
 footer nav .hub{font-weight:400;color:var(--dim);border-bottom-color:transparent}
 
 /* ---- desktop: the lit picture framed beside the name, Play and a QR; the loops start below the fold line ---- */
-@media (min-width:1120px) and (min-height:640px){
+@media (min-width:1200px) and (min-height:640px){
   .bar{padding-left:32px;padding-right:32px}
   .hero{display:flex;align-items:center;justify-content:center;gap:104px;padding:48px 16px 0}
   .pic{flex:none}
@@ -271,7 +271,7 @@ function neonWord(str,big,gap){
    every 6 s; under reduced motion the first stays. */
 const PICS=['img/hero/grown.png','img/hero/special.png'].map(u=>{const i=new Image();i.src=u;return i;}),KEEP=[40,140],CX=90;
 const pic=document.getElementById('pic'),hero=document.querySelector('.hero'),still=matchMedia('(prefers-reduced-motion: reduce)');
-const wide=matchMedia('(min-width:1040px) and (min-height:640px)');
+const wide=matchMedia('(min-width:1200px) and (min-height:640px)');
 const nameCv=document.getElementById('name'),nctx=nameCv.getContext('2d');
 let frames=null;
 // the neon name on the dark, the LANES tube lit or dark (for the flicker)
