@@ -106,7 +106,7 @@ main{padding:32px 16px 0}
 .al.dark .scene img{filter:brightness(.3) saturate(.6)}
 .al.dark b{opacity:.25}
 .run figcaption{max-width:328px;text-align:center;font:500 18px/1.4 var(--body);color:var(--chalk)}
-/* the trailer (Josh, 18 December: "Short is good!", then on this page): 30 s, 9:16, a poster and controls, never autoplaying */
+/* the trailer (Josh, 18 December: "Short is good!", then on this page): 34 s since 21 December (it opens on the 321 ball), 9:16, a poster and controls, never autoplaying */
 .trailer{margin:72px auto 0;display:grid;justify-items:center;gap:14px}
 .trailer video{display:block;width:min(360px,calc(100vw - 48px));height:auto;aspect-ratio:9/16;background:var(--ink);box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--d2)}
 .trailer figcaption{font:400 14px/1 var(--body);letter-spacing:.04em;color:var(--dim)}
@@ -193,28 +193,29 @@ footer nav .hub{font-weight:400;color:var(--dim);border-bottom-color:transparent
     </figure></li>
   </ul>
 
+  <figure class="trailer">
+    <video controls playsinline preload="none" width="540" height="960" poster="trailer/trailer-34s-poster.jpg" aria-label="Temperance Lanes trailer, 34 seconds"><source src="trailer/trailer-34s.mp4" type="video/mp4"></video>
+    <figcaption>Trailer · 34 s</figcaption>
+  </figure>
+
   <figure class="run">
-    <ol class="alleys" role="img" aria-label="A six-alley run. At each alley, two games, then the alley's champions. Riverdale Lanes: 60, 75, then the Crabs at 90. Beacon Lanes: 100, 125, the Rams at 165. Junction Lanes: 190, 240, the Locusts at 315. Liberty Lanes: 340, 425, the Polar Bears at 480. Allan Gardens Lanes: 560, 645, the Raccoons at 730. Bluffs Lanes: 760, 875, the Vultures at 990.">
-      <li class="al"><span class="scene"><img class="px" src="img/run/riverdale-lanes.png" width="360" height="80" alt="" loading="lazy"></span><span class="nm">Riverdale Lanes</span>
+    <ol class="alleys" role="img" aria-label="A six-alley run. At each alley, two games, then the alley's champions. Riverdale Alley: 60, 75, then the Crabs at 90. Beacon Alley: 100, 125, the Rams at 165. Junction Alley: 190, 240, the Locusts at 315. Liberty Alley: 340, 425, the Polar Bears at 480. Allan Gardens Alley: 560, 645, the Raccoons at 730. Bluffs Alley: 760, 875, the Vultures at 990.">
+      <li class="al"><span class="scene"><img class="px" src="img/run/riverdale-lanes.png" width="360" height="80" alt="" loading="lazy"></span><span class="nm">Riverdale Alley</span>
         <span class="tg" style="--w:2"><b>60</b><b>75</b></span><span class="champ" style="--w:2"><i><img class="px" src="img/run/crest-side.png" width="68" height="68" alt="" loading="lazy"></i><b>90</b></span></li>
-      <li class="al"><span class="scene"><img class="px" src="img/run/beacon-lanes.png" width="360" height="80" alt="" loading="lazy"></span><span class="nm">Beacon Lanes</span>
+      <li class="al"><span class="scene"><img class="px" src="img/run/beacon-lanes.png" width="360" height="80" alt="" loading="lazy"></span><span class="nm">Beacon Alley</span>
         <span class="tg"><b>100</b><b>125</b></span><span class="champ"><i><img class="px" src="img/run/crest-sweep.png" width="68" height="68" alt="" loading="lazy"></i><b>165</b></span></li>
-      <li class="al"><span class="scene"><img class="px" src="img/run/junction-lanes.png" width="360" height="80" alt="" loading="lazy"></span><span class="nm">Junction Lanes</span>
+      <li class="al"><span class="scene"><img class="px" src="img/run/junction-lanes.png" width="360" height="80" alt="" loading="lazy"></span><span class="nm">Junction Alley</span>
         <span class="tg"><b>190</b><b>240</b></span><span class="champ"><i><img class="px" src="img/run/crest-bare.png" width="68" height="68" alt="" loading="lazy"></i><b>315</b></span></li>
-      <li class="al"><span class="scene"><img class="px" src="img/run/liberty-lanes.png" width="360" height="80" alt="" loading="lazy"></span><span class="nm">Liberty Lanes</span>
+      <li class="al"><span class="scene"><img class="px" src="img/run/liberty-lanes.png" width="360" height="80" alt="" loading="lazy"></span><span class="nm">Liberty Alley</span>
         <span class="tg"><b>340</b><b>425</b></span><span class="champ"><i><img class="px" src="img/run/crest-cold.png" width="68" height="68" alt="" loading="lazy"></i><b>480</b></span></li>
-      <li class="al"><span class="scene"><img class="px" src="img/run/allan-gardens-lanes.png" width="360" height="80" alt="" loading="lazy"></span><span class="nm">Allan Gardens Lanes</span>
+      <li class="al"><span class="scene"><img class="px" src="img/run/allan-gardens-lanes.png" width="360" height="80" alt="" loading="lazy"></span><span class="nm">Allan Gardens Alley</span>
         <span class="tg"><b>560</b><b>645</b></span><span class="champ"><i><img class="px" src="img/run/crest-pick.png" width="68" height="68" alt="" loading="lazy"></i><b>730</b></span></li>
-      <li class="al"><span class="scene"><img class="px" src="img/run/bluffs-lanes.png" width="360" height="80" alt="" loading="lazy"></span><span class="nm">Bluffs Lanes</span>
+      <li class="al"><span class="scene"><img class="px" src="img/run/bluffs-lanes.png" width="360" height="80" alt="" loading="lazy"></span><span class="nm">Bluffs Alley</span>
         <span class="tg"><b>760</b><b>875</b></span><span class="champ"><i><img class="px" src="img/run/crest-fine.png" width="68" height="68" alt="" loading="lazy"></i><b>990</b></span></li>
     </ol>
     <figcaption>Two games, then the alley’s champions. Lose any game and the run is over.</figcaption>
   </figure>
 
-  <figure class="trailer">
-    <video controls playsinline preload="none" width="540" height="960" poster="trailer/trailer-30s-poster.jpg" aria-label="Temperance Lanes trailer, 30 seconds"><source src="trailer/trailer-30s.mp4" type="video/mp4"></video>
-    <figcaption>Trailer · 30 s</figcaption>
-  </figure>
 
   <div class="again"><a class="play" href="https://joshlitwin.github.io/bowl-rogue/play/">Play</a></div>
 </main>
